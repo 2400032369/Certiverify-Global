@@ -1,0 +1,9 @@
+### Create Application
+
+POST http://localhost:8082/applications
+Content-Type: application/json
+
+{
+    "userId": 101,
+    "courseName": "Java Full Stack Development"
+}

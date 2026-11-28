@@ -1,0 +1,53 @@
+===== D:\CertiVerify Global-SOA PROJECT\api-gateway\src\main\resources\application.properties =====
+spring.application.name=api-gateway
+server.port=8080
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+===== D:\CertiVerify Global-SOA PROJECT\auth-service\src\main\resources\application.properties =====
+spring.application.name=auth-service
+server.port=8081
+spring.datasource.url=jdbc:postgresql://localhost:5432/auth_db
+spring.datasource.username=postgres
+spring.jpa.hibernate.ddl-auto=update
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+===== D:\CertiVerify Global-SOA PROJECT\application-service\src\main\resources\application.properties =====
+spring.application.name=application-service
+server.port=8082
+spring.datasource.url=jdbc:postgresql://localhost:5432/application_db
+spring.datasource.username=postgres
+spring.jpa.hibernate.ddl-auto=update
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+===== D:\CertiVerify Global-SOA PROJECT\certificate-service\src\main\resources\application.properties =====
+spring.application.name=certificate-service
+server.port=8083
+spring.datasource.url=jdbc:postgresql://localhost:5432/certificate_db
+spring.datasource.username=postgres
+spring.jpa.hibernate.ddl-auto=update
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+===== D:\CertiVerify Global-SOA PROJECT\verification-service\src\main\resources\application.properties =====
+spring.application.name=verification-service
+server.port=8084
+spring.datasource.url=jdbc:postgresql://localhost:5432/verification_db
+spring.datasource.username=postgres
+spring.jpa.hibernate.ddl-auto=update
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+===== D:\CertiVerify Global-SOA PROJECT\eureka-server\src\main\resources\application.properties =====
+spring.application.name=eureka-server
+server.port=8761
+eureka.client.register-with-eureka=false
+eureka.client.fetch-registry=false
+

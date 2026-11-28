@@ -1,0 +1,94 @@
+
+services:
+  eureka-server:
+    image: certiverify-eureka:latest
+    build: ./eureka-server
+    ports:
+      - "8761:8761"
+    restart: unless-stopped
+
+  auth-service:
+    image: certiverify-auth-service:latest
+    build: ./auth-service
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/auth_db
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: auth-service
+      JWT_SECRET: ${JWT_SECRET}
+      GATEWAY_PUBLIC_URL: http://localhost:8080
+    depends_on:
+      - eureka-server
+    restart: unless-stopped
+
+  application-service:
+    image: certiverify-application-service:latest
+    build: ./application-service
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/application_db
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: application-service
+      GATEWAY_PUBLIC_URL: http://localhost:8080
+    depends_on:
+      - eureka-server
+    restart: unless-stopped
+
+  certificate-service:
+    image: certiverify-certificate-service:latest
+    build: ./certificate-service
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/certificate_db
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: certificate-service
+      GATEWAY_PUBLIC_URL: http://localhost:8080
+    depends_on:
+      - eureka-server
+    restart: unless-stopped
+
+  verification-service:
+    image: certiverify-verification-service:latest
+    build: ./verification-service
+    ports:
+      - "8084:8084"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/verification_db
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: verification-service
+      CERTIFICATE_SERVICE_URL: http://certificate-service:8083/certificates/
+      JWT_SECRET: ${JWT_SECRET}
+      GATEWAY_PUBLIC_URL: http://localhost:8080
+    depends_on:
+      - eureka-server
+      - certificate-service
+    restart: unless-stopped
+
+  api-gateway:
+    image: certiverify-api-gateway:latest
+    build: ./api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: api-gateway
+      JWT_SECRET: ${JWT_SECRET}
+      GATEWAY_PUBLIC_URL: http://localhost:8080
+    depends_on:
+      - eureka-server
+      - auth-service
+      - application-service
+      - certificate-service
+      - verification-service
+    restart: unless-stopped

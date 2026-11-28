@@ -1,0 +1,7 @@
+"Service","Status","ExitCode"
+"eureka-server","PASS","0"
+"auth-service","PASS","0"
+"application-service","PASS","0"
+"certificate-service","PASS","0"
+"verification-service","PASS","0"
+"api-gateway","PASS","0"

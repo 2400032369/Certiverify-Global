@@ -1,0 +1,15 @@
+.env
+**/target/
+**/.classpath
+**/.project
+**/.settings/
+
+# IDE workspace files
+.metadata/
+
+# Archives and unrelated images
+*.zip
+ChatGPT Image*.png
+
+# Logs
+*.log
